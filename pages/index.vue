@@ -17,6 +17,6 @@
 
 <style scoped>
   .title {
-    @apply inline-block bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-500 text-7xl font-bold tracking-[-.075em] mb-4 text-transparent;
+    @apply inline-block bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-500 text-7xl font-bold tracking-[-.05em] mb-4 text-transparent;
   }
 </style>

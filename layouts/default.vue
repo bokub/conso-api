@@ -28,6 +28,6 @@
 
 <style scoped>
   .logo {
-    @apply text-black font-bold text-3xl leading-none tracking-[-.075em];
+    @apply text-black font-bold text-3xl leading-none tracking-[-.05em];
   }
 </style>
