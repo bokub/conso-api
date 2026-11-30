@@ -1,17 +1,17 @@
 import * as qs from 'qs';
 import { z } from 'zod';
 import { getAPIToken } from '../../lib/token';
-import { legacyDataPoints, legacyDataURLs, synchronousDataPoints, synchronousDataURLs } from '../../lib/url';
+import { legacyDataPoints, synchronousDataPoints } from '../../lib/url';
 import { isTokenValid } from '../../lib/auth';
 import { Env } from '../../lib/env';
 import type { RequestData } from './_middleware';
 
-function isSynchronousDataType(type: string): type is keyof typeof synchronousDataURLs {
-  return type in synchronousDataURLs;
+function isLegacyDataType(type: string): boolean {
+  return legacyDataPoints.some((dataPoint) => dataPoint === type);
 }
 
 const schema = z.object({
-  type: z.enum([...legacyDataPoints, ...synchronousDataPoints]),
+  type: z.enum([...synchronousDataPoints]),
   pointId: z.string().length(14),
   dateDebut: z.string().regex(/20[0-9]{2}-[0-9]{2}-[0-9]{2}/),
   dateFin: z.string().regex(/20[0-9]{2}-[0-9]{2}-[0-9]{2}/),
@@ -28,6 +28,20 @@ export const onRequest: PagesFunction<Env, string, RequestData> = async ({ reque
   }
   if (req.method !== 'GET') {
     return Response.json({ status: 405, message: 'Seule la méthode GET est autorisée' }, { status: 405 });
+  }
+  if (isLegacyDataType(params.type.toString())) {
+    const userAgent = req.headers.get('User-Agent') ?? '';
+    let message: string;
+    if (userAgent.startsWith('ha-linky/')) {
+      message =
+        "Mettez à jour HA Linky vers la version 1.9.0 ou supérieure. Plus d'infos: https://conso.boris.sh/migration-2026";
+    } else if (userAgent.startsWith('@bokub/linky')) {
+      message =
+        "Mettez à jour @bokub/linky vers la version 3.0.0 ou supérieure. Plus d'infos: https://conso.boris.sh/migration-2026";
+    } else {
+      message = "Cette API a été coupée par Enedis. Plus d'infos: https://conso.boris.sh/migration-2026";
+    }
+    return Response.json({ status: 404, message }, { status: 404 });
   }
 
   const { BASE_URL, JWT_SECRET } = env;
@@ -55,7 +69,6 @@ export const onRequest: PagesFunction<Env, string, RequestData> = async ({ reque
   }
 
   const { type, pointId, dateDebut, dateFin, mesuresPas, grandeurPhysique } = input.data;
-  const isSynchronousAPI = isSynchronousDataType(type);
 
   // Validate user token
   const authHeader = req.headers.get('Authorization');
@@ -87,31 +100,16 @@ export const onRequest: PagesFunction<Env, string, RequestData> = async ({ reque
 
   // Fetch data
   try {
-    let requestURL: string;
-    let query: Record<string, string | undefined>;
-    if (isSynchronousDataType(type)) {
-      const baseURL = new URL(BASE_URL);
-
-      // TODO Remove this once the metering data API is fully migrated to the new synchronous API
-      const host = baseURL.hostname === 'ext.prod.api.enedis.fr' ? 'gw.ext.prod.api.enedis.fr' : baseURL.host;
-      requestURL = `${baseURL.protocol}//${host}/mesure_synchrone_auto/v2/${synchronousDataURLs[type]}`;
-      query = {
-        pointId,
-        dateDebut,
-        dateFin,
-        ...(type === 'puissance_conso_max_quotidienne' && {
-          mesuresPas: mesuresPas ?? 'P1D',
-          grandeurPhysique: grandeurPhysique ?? 'PMA',
-        }),
-      };
-    } else {
-      requestURL = `${BASE_URL}/${legacyDataURLs[type]}`;
-      query = {
-        start: dateDebut,
-        end: dateFin,
-        usage_point_id: pointId,
-      };
-    }
+    const requestURL = `${BASE_URL}/mesure_synchrone_auto/v2/${type}`;
+    const query: Record<string, string | undefined> = {
+      pointId,
+      dateDebut,
+      dateFin,
+      ...(type === 'puissance_conso_max_quotidienne' && {
+        mesuresPas: mesuresPas ?? 'P1D',
+        grandeurPhysique: grandeurPhysique ?? 'PMA',
+      }),
+    };
 
     const response = await fetch(`${requestURL}?${qs.stringify(query)}`, {
       headers: {
@@ -140,13 +138,7 @@ export const onRequest: PagesFunction<Env, string, RequestData> = async ({ reque
     }
 
     const data: unknown = await response.json();
-    if (isSynchronousAPI) {
-      return Response.json(data);
-    }
-    if (typeof data !== 'object' || data === null || !('meter_reading' in data)) {
-      throw new Error('Invalid legacy API response');
-    }
-    return Response.json(data.meter_reading);
+    return Response.json(data);
   } catch (e) {
     logger.error(e instanceof Error ? e : String(e), { message: 'cannot call Enedis' });
     return Response.json({ status: 500, message: 'Erreur inconnue. Réessayez plus tard' }, { status: 500 });
