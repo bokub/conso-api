@@ -2,7 +2,7 @@
 
 > La passerelle open-source pour accéder à vos données Linky
 
-![curl screenshot](https://github.com/bokub/conso-api/assets/17952318/b2b90e90-dce2-464e-a335-669821479388)
+<div align="center"><img width="700" alt="curl screenshot" src="https://github.com/user-attachments/assets/b8876e96-e83c-419b-9c76-a86739393f32" /></div> 
 
 **Conso API** est un service **gratuit** et open-source permettant à tous les particuliers d'accéder aux données de consommation et production de leur compteur Linky.
 
