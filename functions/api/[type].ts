@@ -37,7 +37,7 @@ export const onRequest: PagesFunction<Env, string, RequestData> = async ({ reque
         "Mettez à jour HA Linky vers la version 1.9.0 ou supérieure. Plus d'infos: https://conso.boris.sh/migration-2026";
     } else if (userAgent.startsWith('@bokub/linky')) {
       message =
-        "Mettez à jour @bokub/linky vers la version 3.0.0 ou supérieure. Plus d'infos: https://conso.boris.sh/migration-2026";
+        "Mettez à jour le module npm linky vers la version 3.0.0 ou supérieure. Plus d'infos: https://conso.boris.sh/migration-2026";
     } else {
       message = "Cette API a été coupée par Enedis. Plus d'infos: https://conso.boris.sh/migration-2026";
     }

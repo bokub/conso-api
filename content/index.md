@@ -9,7 +9,7 @@ Si le consentement échoue, vous pouvez essayer de résilier l'accès existant d
 
 À la fin de l'étape de consentement, vous obtiendrez un token personnel qui vous permettra de tester l'API depuis la page [exemples](/exemples).
 
-> **Migration 2026 :** Enedis prévoit de couper les anciennes API legacy à la mi-octobre 2026. Les appels utilisant les anciens types échoueront après cette coupure. [Consultez le guide de migration](/migration-2026) pour adapter vos requêtes.
+> **Migration 2026 :** Enedis a coupé ses anciennes API legacy fin novembre 2026. Les appels utilisant les anciens types renvoient désormais une erreur 404. [Consultez le guide de migration](https://conso.boris.sh/migration-2026) pour adapter vos requêtes.
 
 ## Comment utiliser Conso API ?
 

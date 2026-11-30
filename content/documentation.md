@@ -6,11 +6,11 @@ Toutes les routes de Conso API suivent le format suivant:
 
 ```git-commit
 https://conso.boris.sh/api/:type?pointId=:pointId&dateDebut=:dateDebut&dateFin=:dateFin
-                           ──┬──          ─┬─                ──┬──                 ─┬─
-                             │             │                   │        Fin de la plage
-                             │             │                   │
-                             │             │       Début de la plage demandée
-                             │             │
+                           ──┬──         ───┬────           ────┬─────         ───┬────
+                             │              │                   │       Fin de la plage
+                             │              │                   │
+                             │              │      Début de la plage demandée
+                             │              │
                              │     Identifiant du point de livraison (PRM)
                              │
                   Type de donnée à récupérer
