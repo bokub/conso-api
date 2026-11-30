@@ -75,9 +75,9 @@ Le code HTTP retourné par Conso API vous permet de déterminer si tout s'est bi
 
 ## Pour les développeurs
 
-Si vous utilisez Conso API dans une librairie, une application, ou tout autre service à **destination du grand public**, renseignez dans le header `User-Agent` une chaîne de caractères permettant d'identifier clairement les requêtes depuis votre service et d'éviter les blocages.
+Si vous utilisez Conso API dans une librairie, une application, ou tout autre service à **destination du grand public**, renseignez dans le header `User-Agent` une chaîne de caractères permettant d'identifier clairement les requêtes depuis votre service. Cette identification ne permet pas d'éviter les blocages : elle me permet surtout de vous contacter si je remarque des requêtes abusives.
 
-Faites en sorte que ce `User-Agent` soit assez clair pour que je puisse trouver votre projet sans difficulté si j'ai besoin de vous contacter, ou ajoutez un e-mail de contact dans le header `From`
+Faites en sorte que ce `User-Agent` soit assez clair pour que je puisse trouver votre projet sans difficulté si j'ai besoin de vous contacter.
 
 ```yaml
 # Vous pouvez renseigner le nom de votre projet
@@ -88,8 +88,4 @@ User-Agent: github.com/exemple/service
 
 # Ou encore un site web
 User-Agent: mon-service-exemple.fr
-
-# Ou n'importe quelle autre info me permettant de vous contacter
-User-Agent: Mon application (iOS)
-From: contact@exemple.fr
 ```

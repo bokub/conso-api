@@ -12,7 +12,7 @@
 ```
 CLIENT_ID="***"
 CLIENT_SECRET="***"
-BASE_URL="https://ext.prod.api.enedis.fr"
+BASE_URL="https://gw.ext.prod.api.enedis.fr"
 JWT_SECRET="***"
 ```
 

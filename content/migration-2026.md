@@ -1,14 +1,10 @@
 # Migration 2026
 
-Le 28 septembre 2026, Enedis a sorti une nouvelle API _Mesure synchrone V2_ remplaçant l'ancienne API _Metering data V5_, qui permettait de récupérer vos données de consommation et de production.
+Le 28 septembre 2026, Enedis a sorti une nouvelle API _Mesure synchrone V2_ pour récupérer vos données de consommation et de production, en remplacement de l'ancienne API _Metering data V5_.
 
-Tant que ces 2 API sont disponibles, Conso API vous permet d'appeler l'une ou l'autre avec le même token.
+Enedis a coupé l'accès à l'ancienne API le 26 novembre 2026. Depuis cette date, les appels à l'ancienne API renvoient une erreur `404`.
 
-Enedis a annoncé un délai de 2 semaines avant de couper l'ancienne API, vers la mi-octobre 2026. La date **réelle** de coupure est pour le moment inconnue.
-
-Dès la coupure effective de l'ancienne API par Enedis, les requêtes Conso API qui utilisent encore les anciens types de données échoueront.
-
-Pour éviter une interruption, mettez à jour vos appels en utilisant les nouveaux types et noms de paramètres décrits ci-dessous.
+Pour continuer à récupérer vos données avec Conso API, mettez à jour vos appels en utilisant les nouveaux types et noms de paramètres décrits ci-dessous.
 
 ## Types de données
 
@@ -35,8 +31,6 @@ Renommez les paramètres de la requête comme suit :
 | `prm`      | `pointId`   |
 | `start`    | `dateDebut` |
 | `end`      | `dateFin`   |
-
-Les anciens noms de paramètres restent acceptés comme solution de compatibilité. Il est néanmoins recommandé de passer aux nouveaux noms.
 
 ## Exemple
 
