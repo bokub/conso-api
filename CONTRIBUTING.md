@@ -26,4 +26,4 @@ JWT_SECRET="***"
 
 ## Deploying
 
-Just push to the `main` branch, the deployment to Cloudflare pages is automatic
+Just push to the `master` branch, the deployment to Cloudflare pages is automatic
